@@ -1,6 +1,6 @@
 ﻿namespace HabitTracker
 {
-    internal class Program
+    internal class ConsoleUI
     {
         static void Main(string[] args)
         {
