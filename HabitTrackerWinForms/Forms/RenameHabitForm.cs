@@ -6,7 +6,6 @@ public partial class RenameHabitForm : ThemedForm
     {
         InitializeComponent();
         txtName.Text = currentName;
-        InputField.ReplaceIn(txtName, new Size(368, 46));
     }
 
     public string NewName => txtName.Text.Trim();

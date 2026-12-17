@@ -19,6 +19,7 @@ partial class AddHabitForm
         lblTitle = new Label();
         lblName = new Label();
         txtName = new TextBox();
+        inputName = new InputField(txtName);
         lblChoice = new Label();
         pnlChoices = new Panel();
         btnKeep = new Button();
@@ -65,6 +66,10 @@ partial class AddHabitForm
         // 
         // lblChoice
         // 
+        inputName.Location = new Point(28, 110);
+        inputName.Name = "inputName";
+        inputName.Size = new Size(404, 46);
+        inputName.TabIndex = 1;
         lblChoice.AutoSize = true;
         lblChoice.Location = new Point(28, 166);
         lblChoice.Name = "lblChoice";
@@ -158,7 +163,7 @@ partial class AddHabitForm
         ClientSize = new Size(460, 520);
         Controls.Add(lblTitle);
         Controls.Add(lblName);
-        Controls.Add(txtName);
+        Controls.Add(inputName);
         Controls.Add(lblChoice);
         Controls.Add(pnlChoices);
         Controls.Add(lblExplain);
@@ -181,6 +186,7 @@ partial class AddHabitForm
     private Label lblTitle;
     private Label lblName;
     private TextBox txtName;
+    private InputField inputName;
     private Label lblChoice;
     private Panel pnlChoices;
     private Button btnKeep;

@@ -13,7 +13,6 @@ public partial class LogHabitForm : ThemedForm
         btnRemove.Visible = alreadyLogged;
         btnSave.Text = alreadyLogged ? "Save note" : (stopMode ? "Stayed clean" : "Log it");
 
-        InputField.ReplaceIn(txtNote, new Size(408, 120));
     }
 
     public string? Note => string.IsNullOrWhiteSpace(txtNote.Text) ? null : txtNote.Text.Trim();

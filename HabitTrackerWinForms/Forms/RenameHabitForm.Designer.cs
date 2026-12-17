@@ -6,6 +6,7 @@ partial class RenameHabitForm
     private System.ComponentModel.IContainer components = null;
     private Label lblName;
     private TextBox txtName;
+    private InputField inputName;
     private Button btnCancel;
     private Button btnSave;
 
@@ -13,6 +14,7 @@ partial class RenameHabitForm
     {
         lblName = new Label();
         txtName = new TextBox();
+        inputName = new InputField(txtName);
         btnCancel = new Button();
         btnSave = new Button();
         SuspendLayout();
@@ -40,6 +42,10 @@ partial class RenameHabitForm
         //
         // btnCancel
         //
+        inputName.Location = new Point(26, 50);
+        inputName.Name = "inputName";
+        inputName.Size = new Size(368, 46);
+        inputName.TabIndex = 1;
         btnCancel.DialogResult = DialogResult.Cancel;
         btnCancel.Location = new Point(200, 124);
         btnCancel.Name = "btnCancel";
@@ -63,7 +69,7 @@ partial class RenameHabitForm
         //
         ClientSize = new Size(420, 190);
         Controls.Add(lblName);
-        Controls.Add(txtName);
+        Controls.Add(inputName);
         Controls.Add(btnCancel);
         Controls.Add(btnSave);
         AcceptButton = btnSave;

@@ -6,14 +6,10 @@ public partial class AuthForm : ThemedForm
 {
     private readonly AuthLogic _auth = new();
     private bool _registerMode;
-    private readonly InputField _confirmField;
 
     public AuthForm()
     {
         InitializeComponent();
-        InputField.ReplaceIn(txtUsername, new Size(360, 46));
-        InputField.ReplaceIn(txtPassword, new Size(360, 46));
-        _confirmField = InputField.ReplaceIn(txtConfirm, new Size(360, 46));
         SetMode(false);
     }
 
@@ -39,9 +35,7 @@ public partial class AuthForm : ThemedForm
     private void SetMode(bool register)
     {
         _registerMode = register;
-        lblConfirm.Visible = register;
-        txtConfirm.Visible = register;
-        _confirmField.Visible = register;
+        pnlConfirm.Visible = register;
         btnSubmit.Text = register ? "Create account" : "Log in";
         lblError.Text = "";
 

@@ -13,7 +13,6 @@ public partial class AddHabitForm : ThemedForm
     {
         _color = color;
         InitializeComponent();
-        InputField.ReplaceIn(txtName, new Size(404, 46));
         UpdateState();
     }
 

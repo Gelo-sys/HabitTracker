@@ -16,13 +16,6 @@ public partial class MainForm : ThemedForm
     private readonly Control[] _pages;
     private readonly Button[] _tabs;
     private readonly string[] _titles = { "Your habits", "Logs", "Stats" };
-    private readonly HabitListPanel _historyPanel = new() { Dock = DockStyle.Fill };
-    private readonly HabitListPanel _journalPanel = new() { Dock = DockStyle.Fill };
-    private readonly MonthCalendar _calendar = new()
-    {
-        Dock = DockStyle.None,
-        MaxSelectionCount = 1
-    };
     private readonly System.Windows.Forms.Timer _clock = new() { Interval = 60_000 };
     private DateOnly _shownDay = Today();
 
@@ -38,32 +31,8 @@ public partial class MainForm : ThemedForm
         _pages = new Control[] { pnlPageHabits, pnlPageLogs, pnlPageStats };
         _tabs = new[] { btnTabHabits, btnTabLogs, btnTabStats };
 
-        lblLogsInfo.Visible = false;
-        lblStatsInfo.Visible = false;
-
-        var logsHost = new Panel { Dock = DockStyle.Fill, Padding = new Padding(24, 16, 24, 16) };
-        logsHost.Controls.Add(_historyPanel);
-        pnlPageLogs.Controls.Add(logsHost);
-
-        var calendarHost = new Panel
-        {
-            Dock = DockStyle.Top,
-            AutoSize = true,
-            Padding = new Padding(12),
-            Margin = new Padding(0, 0, 0, 16),
-            Tag = "surface"
-        };
-        calendarHost.Controls.Add(_calendar);
-        calendarHost.Layout += (_, _) => CenterCalendar(calendarHost);
-
-        var statsHost = new Panel { Dock = DockStyle.Fill, Padding = new Padding(24, 16, 24, 16) };
-        statsHost.Controls.Add(_journalPanel);
-        statsHost.Controls.Add(calendarHost);
-        pnlPageStats.Controls.Add(statsHost);
-
-        lblBanner.Padding = new Padding(16, 0, 16, 0);
-
-        _calendar.DateSelected += (_, e) => ShowJournal(e.Start);
+        pnlCalendarHost.Layout += (_, _) => CenterCalendar(pnlCalendarHost);
+        calendar.DateSelected += (_, e) => ShowJournal(e.Start);
         Theme.Changed += OnThemeChanged;
 
         _clock.Tick += (_, _) => OnClockTick();
@@ -283,11 +252,11 @@ public partial class MainForm : ThemedForm
             .ThenByDescending(l => l.LoggedAt)
             .ToList();
 
-        Clear(_historyPanel);
+        Clear(historyPanel);
 
         if (logs.Count == 0)
         {
-            _historyPanel.Controls.Add(new Label
+            historyPanel.Controls.Add(new Label
             {
                 Text = "No logs yet.",
                 AutoSize = false,
@@ -301,31 +270,31 @@ public partial class MainForm : ThemedForm
         foreach (HabitLog log in logs)
         {
             Color color = colors.TryGetValue(log.HabitName, out Color found) ? found : Theme.Current.Accent;
-            _historyPanel.Controls.Add(new LogCard(log.HabitName, color, log.Date, log.Note));
+            historyPanel.Controls.Add(new LogCard(log.HabitName, color, log.Date, log.Note));
         }
 
-        _historyPanel.PerformLayout();
-        Theme.Apply(_historyPanel);
+        historyPanel.PerformLayout();
+        Theme.Apply(historyPanel);
     }
 
     private void CenterCalendar(Panel host)
     {
-        int x = Math.Max(host.Padding.Left, (host.ClientSize.Width - _calendar.Width) / 2);
+        int x = Math.Max(host.Padding.Left, (host.ClientSize.Width - calendar.Width) / 2);
         int y = host.Padding.Top;
-        if (_calendar.Location != new Point(x, y))
+        if (calendar.Location != new Point(x, y))
         {
-            _calendar.Location = new Point(x, y);
+            calendar.Location = new Point(x, y);
         }
     }
 
     private void RefreshCalendar()
     {
-        _calendar.BoldedDates = _logs.GetAllLogs(_username)
+        calendar.BoldedDates = _logs.GetAllLogs(_username)
             .Select(l => l.Date.ToDateTime(TimeOnly.MinValue))
             .Distinct()
             .ToArray();
 
-        ShowJournal(_calendar.SelectionStart);
+        ShowJournal(calendar.SelectionStart);
     }
 
     private void ShowJournal(DateTime day)
@@ -338,9 +307,9 @@ public partial class MainForm : ThemedForm
             .OrderBy(l => l.LoggedAt)
             .ToList();
 
-        Clear(_journalPanel);
+        Clear(journalPanel);
 
-        _journalPanel.Controls.Add(new Label
+        journalPanel.Controls.Add(new Label
         {
             Text = date.ToString("dddd, MMMM d, yyyy"),
             AutoSize = false,
@@ -352,7 +321,7 @@ public partial class MainForm : ThemedForm
 
         if (entries.Count == 0)
         {
-            _journalPanel.Controls.Add(new Label
+            journalPanel.Controls.Add(new Label
             {
                 Text = "No logs on this day.",
                 AutoSize = false,
@@ -366,17 +335,17 @@ public partial class MainForm : ThemedForm
         foreach (HabitLog entry in entries)
         {
             Color color = colors.TryGetValue(entry.HabitName, out Color found) ? found : Theme.Current.Accent;
-            _journalPanel.Controls.Add(new JournalCard(entry.HabitName, color, entry.Note));
+            journalPanel.Controls.Add(new JournalCard(entry.HabitName, color, entry.Note));
         }
 
-        _journalPanel.PerformLayout();
-        Theme.Apply(_journalPanel);
+        journalPanel.PerformLayout();
+        Theme.Apply(journalPanel);
     }
 
     private void OnThemeChanged(object? sender, EventArgs e)
     {
-        Theme.Apply(_historyPanel);
-        Theme.Apply(_journalPanel);
+        Theme.Apply(historyPanel);
+        Theme.Apply(journalPanel);
     }
 
     private void OnClockTick()

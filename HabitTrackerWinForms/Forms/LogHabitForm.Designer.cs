@@ -8,6 +8,7 @@ partial class LogHabitForm
     private Label lblDate;
     private Label lblNote;
     private TextBox txtNote;
+    private InputField inputNote;
     private Button btnRemove;
     private Button btnCancel;
     private Button btnSave;
@@ -18,6 +19,7 @@ partial class LogHabitForm
         lblDate = new Label();
         lblNote = new Label();
         txtNote = new TextBox();
+        inputNote = new InputField(txtNote);
         btnRemove = new Button();
         btnCancel = new Button();
         btnSave = new Button();
@@ -68,6 +70,10 @@ partial class LogHabitForm
         //
         // btnRemove
         //
+        inputNote.Location = new Point(26, 118);
+        inputNote.Name = "inputNote";
+        inputNote.Size = new Size(408, 120);
+        inputNote.TabIndex = 3;
         btnRemove.DialogResult = DialogResult.No;
         btnRemove.Location = new Point(26, 268);
         btnRemove.Name = "btnRemove";
@@ -102,7 +108,7 @@ partial class LogHabitForm
         Controls.Add(lblHabit);
         Controls.Add(lblDate);
         Controls.Add(lblNote);
-        Controls.Add(txtNote);
+        Controls.Add(inputNote);
         Controls.Add(btnRemove);
         Controls.Add(btnCancel);
         Controls.Add(btnSave);

@@ -22,174 +22,190 @@ partial class AuthForm
         pnlTabs = new Panel();
         btnTabLogin = new Button();
         btnTabRegister = new Button();
-        flowForm = new FlowLayoutPanel();
         lblUsername = new Label();
         txtUsername = new TextBox();
+        inputUsername = new InputField(txtUsername);
         lblPassword = new Label();
         txtPassword = new TextBox();
+        inputPassword = new InputField(txtPassword);
+        pnlConfirm = new Panel();
         lblConfirm = new Label();
         txtConfirm = new TextBox();
-        btnSubmit = new Button();
+        inputConfirm = new InputField(txtConfirm);
         lblError = new Label();
+        btnSubmit = new Button();
         pnlTabs.SuspendLayout();
-        flowForm.SuspendLayout();
+        pnlConfirm.SuspendLayout();
         SuspendLayout();
-        // 
+        //
         // btnTheme
-        // 
+        //
         btnTheme.Location = new Point(270, 16);
         btnTheme.Name = "btnTheme";
         btnTheme.Size = new Size(150, 36);
         btnTheme.TabIndex = 0;
-        // 
+        //
         // lblTitle
-        // 
-        lblTitle.AutoSize = true;
+        //
+        lblTitle.AutoSize = false;
         lblTitle.Font = new Font("Segoe UI Semibold", 26F, FontStyle.Regular, GraphicsUnit.Point, 0);
-        lblTitle.Location = new Point(38, 72);
+        lblTitle.Location = new Point(38, 66);
         lblTitle.Name = "lblTitle";
-        lblTitle.Size = new Size(240, 47);
+        lblTitle.Size = new Size(360, 56);
         lblTitle.TabIndex = 1;
         lblTitle.Text = "Habit Tracker";
-        // 
+        lblTitle.TextAlign = ContentAlignment.MiddleLeft;
+        //
         // lblSubtitle
-        // 
-        lblSubtitle.AutoSize = true;
+        //
+        lblSubtitle.AutoSize = false;
         lblSubtitle.Location = new Point(42, 126);
         lblSubtitle.Name = "lblSubtitle";
-        lblSubtitle.Size = new Size(280, 23);
+        lblSubtitle.Size = new Size(360, 28);
         lblSubtitle.TabIndex = 2;
         lblSubtitle.Tag = "muted";
         lblSubtitle.Text = "Build good habits. Quit the bad ones.";
-        // 
+        lblSubtitle.TextAlign = ContentAlignment.MiddleLeft;
+        //
         // pnlTabs
-        // 
+        //
         pnlTabs.Controls.Add(btnTabLogin);
         pnlTabs.Controls.Add(btnTabRegister);
         pnlTabs.Location = new Point(40, 176);
         pnlTabs.Name = "pnlTabs";
         pnlTabs.Size = new Size(360, 44);
         pnlTabs.TabIndex = 3;
-        // 
+        //
         // btnTabLogin
-        // 
+        //
         btnTabLogin.Location = new Point(0, 0);
         btnTabLogin.Name = "btnTabLogin";
         btnTabLogin.Size = new Size(176, 44);
         btnTabLogin.TabIndex = 0;
         btnTabLogin.Text = "Log in";
+        btnTabLogin.UseVisualStyleBackColor = true;
         btnTabLogin.Click += btnTabLogin_Click;
-        // 
+        //
         // btnTabRegister
-        // 
+        //
         btnTabRegister.Location = new Point(184, 0);
         btnTabRegister.Name = "btnTabRegister";
         btnTabRegister.Size = new Size(176, 44);
         btnTabRegister.TabIndex = 1;
         btnTabRegister.Text = "Register";
+        btnTabRegister.UseVisualStyleBackColor = true;
         btnTabRegister.Click += btnTabRegister_Click;
-        // 
-        // flowForm
-        // 
-        flowForm.Controls.Add(lblUsername);
-        flowForm.Controls.Add(txtUsername);
-        flowForm.Controls.Add(lblPassword);
-        flowForm.Controls.Add(txtPassword);
-        flowForm.Controls.Add(lblConfirm);
-        flowForm.Controls.Add(txtConfirm);
-        flowForm.Controls.Add(lblError);
-        flowForm.Controls.Add(btnSubmit);
-        flowForm.FlowDirection = FlowDirection.TopDown;
-        flowForm.Location = new Point(40, 244);
-        flowForm.Name = "flowForm";
-        flowForm.Size = new Size(360, 370);
-        flowForm.TabIndex = 4;
-        flowForm.WrapContents = false;
-        // 
+        //
         // lblUsername
-        // 
-        lblUsername.AutoSize = true;
-        lblUsername.Margin = new Padding(0, 0, 0, 4);
+        //
+        lblUsername.AutoSize = false;
+        lblUsername.Location = new Point(40, 240);
         lblUsername.Name = "lblUsername";
-        lblUsername.Size = new Size(80, 23);
-        lblUsername.TabIndex = 0;
+        lblUsername.Size = new Size(360, 24);
+        lblUsername.TabIndex = 4;
         lblUsername.Tag = "muted";
         lblUsername.Text = "Username";
-        // 
+        lblUsername.TextAlign = ContentAlignment.MiddleLeft;
+        //
         // txtUsername
-        // 
-        txtUsername.BorderStyle = BorderStyle.FixedSingle;
+        //
         txtUsername.Font = new Font("Segoe UI", 11F, FontStyle.Regular, GraphicsUnit.Point, 0);
-        txtUsername.Margin = new Padding(0, 0, 0, 16);
         txtUsername.Name = "txtUsername";
         txtUsername.PlaceholderText = "Enter your username";
-        txtUsername.Size = new Size(360, 32);
-        txtUsername.TabIndex = 1;
-        // 
+        txtUsername.TabIndex = 5;
+        //
+        // inputUsername
+        //
+        inputUsername.Location = new Point(40, 268);
+        inputUsername.Name = "inputUsername";
+        inputUsername.Size = new Size(360, 46);
+        inputUsername.TabIndex = 5;
+        //
         // lblPassword
-        // 
-        lblPassword.AutoSize = true;
-        lblPassword.Margin = new Padding(0, 0, 0, 4);
+        //
+        lblPassword.AutoSize = false;
+        lblPassword.Location = new Point(40, 326);
         lblPassword.Name = "lblPassword";
-        lblPassword.Size = new Size(76, 23);
-        lblPassword.TabIndex = 2;
+        lblPassword.Size = new Size(360, 24);
+        lblPassword.TabIndex = 6;
         lblPassword.Tag = "muted";
         lblPassword.Text = "Password";
-        // 
+        lblPassword.TextAlign = ContentAlignment.MiddleLeft;
+        //
         // txtPassword
-        // 
-        txtPassword.BorderStyle = BorderStyle.FixedSingle;
+        //
         txtPassword.Font = new Font("Segoe UI", 11F, FontStyle.Regular, GraphicsUnit.Point, 0);
-        txtPassword.Margin = new Padding(0, 0, 0, 16);
         txtPassword.Name = "txtPassword";
         txtPassword.PlaceholderText = "Enter your password";
-        txtPassword.Size = new Size(360, 32);
-        txtPassword.TabIndex = 3;
+        txtPassword.TabIndex = 7;
         txtPassword.UseSystemPasswordChar = true;
-        // 
+        //
+        // inputPassword
+        //
+        inputPassword.Location = new Point(40, 354);
+        inputPassword.Name = "inputPassword";
+        inputPassword.Size = new Size(360, 46);
+        inputPassword.TabIndex = 7;
+        //
+        // pnlConfirm (holds the register-only confirm field)
+        //
+        pnlConfirm.Controls.Add(lblConfirm);
+        pnlConfirm.Controls.Add(inputConfirm);
+        pnlConfirm.Location = new Point(40, 412);
+        pnlConfirm.Name = "pnlConfirm";
+        pnlConfirm.Size = new Size(360, 72);
+        pnlConfirm.TabIndex = 8;
+        //
         // lblConfirm
-        // 
-        lblConfirm.AutoSize = true;
-        lblConfirm.Margin = new Padding(0, 0, 0, 4);
+        //
+        lblConfirm.AutoSize = false;
+        lblConfirm.Location = new Point(0, 0);
         lblConfirm.Name = "lblConfirm";
-        lblConfirm.Size = new Size(131, 23);
-        lblConfirm.TabIndex = 4;
+        lblConfirm.Size = new Size(360, 24);
+        lblConfirm.TabIndex = 0;
         lblConfirm.Tag = "muted";
         lblConfirm.Text = "Confirm password";
-        // 
+        lblConfirm.TextAlign = ContentAlignment.MiddleLeft;
+        //
         // txtConfirm
-        // 
-        txtConfirm.BorderStyle = BorderStyle.FixedSingle;
+        //
         txtConfirm.Font = new Font("Segoe UI", 11F, FontStyle.Regular, GraphicsUnit.Point, 0);
-        txtConfirm.Margin = new Padding(0, 0, 0, 16);
         txtConfirm.Name = "txtConfirm";
         txtConfirm.PlaceholderText = "Re-enter your password";
-        txtConfirm.Size = new Size(360, 32);
-        txtConfirm.TabIndex = 5;
+        txtConfirm.TabIndex = 9;
         txtConfirm.UseSystemPasswordChar = true;
-        // 
-        // btnSubmit
-        // 
-        btnSubmit.Font = new Font("Segoe UI Semibold", 11F, FontStyle.Regular, GraphicsUnit.Point, 0);
-        btnSubmit.Margin = new Padding(0, 10, 0, 0);
-        btnSubmit.Name = "btnSubmit";
-        btnSubmit.Size = new Size(360, 48);
-        btnSubmit.TabIndex = 7;
-        btnSubmit.Tag = "primary";
-        btnSubmit.Text = "Log in";
-        btnSubmit.Click += btnSubmit_Click;
-        // 
+        //
+        // inputConfirm
+        //
+        inputConfirm.Location = new Point(0, 26);
+        inputConfirm.Name = "inputConfirm";
+        inputConfirm.Size = new Size(360, 46);
+        inputConfirm.TabIndex = 0;
+        //
         // lblError
-        // 
-        lblError.Margin = new Padding(0);
+        //
+        lblError.AutoSize = false;
+        lblError.Location = new Point(40, 492);
         lblError.Name = "lblError";
-        lblError.Size = new Size(360, 44);
-        lblError.TabIndex = 6;
+        lblError.Size = new Size(360, 36);
+        lblError.TabIndex = 9;
         lblError.Tag = "error";
         lblError.TextAlign = ContentAlignment.MiddleLeft;
-        // 
+        //
+        // btnSubmit
+        //
+        btnSubmit.Font = new Font("Segoe UI Semibold", 11F, FontStyle.Regular, GraphicsUnit.Point, 0);
+        btnSubmit.Location = new Point(40, 538);
+        btnSubmit.Name = "btnSubmit";
+        btnSubmit.Size = new Size(360, 48);
+        btnSubmit.TabIndex = 10;
+        btnSubmit.Tag = "primary";
+        btnSubmit.Text = "Log in";
+        btnSubmit.UseVisualStyleBackColor = true;
+        btnSubmit.Click += btnSubmit_Click;
+        //
         // AuthForm
-        // 
+        //
         AcceptButton = btnSubmit;
         AutoScaleDimensions = new SizeF(96F, 96F);
         AutoScaleMode = AutoScaleMode.Dpi;
@@ -198,15 +214,20 @@ partial class AuthForm
         Controls.Add(lblTitle);
         Controls.Add(lblSubtitle);
         Controls.Add(pnlTabs);
-        Controls.Add(flowForm);
+        Controls.Add(lblUsername);
+        Controls.Add(inputUsername);
+        Controls.Add(lblPassword);
+        Controls.Add(inputPassword);
+        Controls.Add(pnlConfirm);
+        Controls.Add(lblError);
+        Controls.Add(btnSubmit);
         FormBorderStyle = FormBorderStyle.FixedSingle;
         MaximizeBox = false;
         Name = "AuthForm";
         StartPosition = FormStartPosition.CenterScreen;
         Text = "Habit Tracker";
         pnlTabs.ResumeLayout(false);
-        flowForm.ResumeLayout(false);
-        flowForm.PerformLayout();
+        pnlConfirm.ResumeLayout(false);
         ResumeLayout(false);
         PerformLayout();
     }
@@ -217,13 +238,16 @@ partial class AuthForm
     private Panel pnlTabs;
     private Button btnTabLogin;
     private Button btnTabRegister;
-    private FlowLayoutPanel flowForm;
     private Label lblUsername;
     private TextBox txtUsername;
+    private InputField inputUsername;
     private Label lblPassword;
     private TextBox txtPassword;
+    private InputField inputPassword;
+    private Panel pnlConfirm;
     private Label lblConfirm;
     private TextBox txtConfirm;
-    private Button btnSubmit;
+    private InputField inputConfirm;
     private Label lblError;
+    private Button btnSubmit;
 }
