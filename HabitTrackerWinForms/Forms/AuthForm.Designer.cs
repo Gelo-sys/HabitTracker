@@ -28,6 +28,8 @@ partial class AuthForm
         lblPassword = new Label();
         txtPassword = new TextBox();
         inputPassword = new InputField(txtPassword);
+        chkShowPassword = new CheckBox();
+        chkRemember = new CheckBox();
         pnlConfirm = new Panel();
         lblConfirm = new Label();
         txtConfirm = new TextBox();
@@ -147,14 +149,33 @@ partial class AuthForm
         inputPassword.Size = new Size(360, 46);
         inputPassword.TabIndex = 7;
         //
-        // pnlConfirm (holds the register-only confirm field)
+        // chkShowPassword
+        //
+        chkShowPassword.Location = new Point(40, 406);
+        chkShowPassword.Name = "chkShowPassword";
+        chkShowPassword.Size = new Size(160, 24);
+        chkShowPassword.TabIndex = 8;
+        chkShowPassword.Text = "Show password";
+        chkShowPassword.UseVisualStyleBackColor = true;
+        chkShowPassword.CheckedChanged += chkShowPassword_CheckedChanged;
+        //
+        // chkRemember
+        //
+        chkRemember.Location = new Point(210, 406);
+        chkRemember.Name = "chkRemember";
+        chkRemember.Size = new Size(190, 24);
+        chkRemember.TabIndex = 9;
+        chkRemember.Text = "Remember me";
+        chkRemember.UseVisualStyleBackColor = true;
+        //
+        // pnlConfirm (register-only confirm field)
         //
         pnlConfirm.Controls.Add(lblConfirm);
         pnlConfirm.Controls.Add(inputConfirm);
-        pnlConfirm.Location = new Point(40, 412);
+        pnlConfirm.Location = new Point(40, 440);
         pnlConfirm.Name = "pnlConfirm";
         pnlConfirm.Size = new Size(360, 72);
-        pnlConfirm.TabIndex = 8;
+        pnlConfirm.TabIndex = 10;
         //
         // lblConfirm
         //
@@ -172,7 +193,7 @@ partial class AuthForm
         txtConfirm.Font = new Font("Segoe UI", 11F, FontStyle.Regular, GraphicsUnit.Point, 0);
         txtConfirm.Name = "txtConfirm";
         txtConfirm.PlaceholderText = "Re-enter your password";
-        txtConfirm.TabIndex = 9;
+        txtConfirm.TabIndex = 11;
         txtConfirm.UseSystemPasswordChar = true;
         //
         // inputConfirm
@@ -185,20 +206,20 @@ partial class AuthForm
         // lblError
         //
         lblError.AutoSize = false;
-        lblError.Location = new Point(40, 492);
+        lblError.Location = new Point(40, 520);
         lblError.Name = "lblError";
         lblError.Size = new Size(360, 36);
-        lblError.TabIndex = 9;
+        lblError.TabIndex = 12;
         lblError.Tag = "error";
         lblError.TextAlign = ContentAlignment.MiddleLeft;
         //
         // btnSubmit
         //
         btnSubmit.Font = new Font("Segoe UI Semibold", 11F, FontStyle.Regular, GraphicsUnit.Point, 0);
-        btnSubmit.Location = new Point(40, 538);
+        btnSubmit.Location = new Point(40, 562);
         btnSubmit.Name = "btnSubmit";
         btnSubmit.Size = new Size(360, 48);
-        btnSubmit.TabIndex = 10;
+        btnSubmit.TabIndex = 13;
         btnSubmit.Tag = "primary";
         btnSubmit.Text = "Log in";
         btnSubmit.UseVisualStyleBackColor = true;
@@ -218,6 +239,8 @@ partial class AuthForm
         Controls.Add(inputUsername);
         Controls.Add(lblPassword);
         Controls.Add(inputPassword);
+        Controls.Add(chkShowPassword);
+        Controls.Add(chkRemember);
         Controls.Add(pnlConfirm);
         Controls.Add(lblError);
         Controls.Add(btnSubmit);
@@ -244,6 +267,8 @@ partial class AuthForm
     private Label lblPassword;
     private TextBox txtPassword;
     private InputField inputPassword;
+    private CheckBox chkShowPassword;
+    private CheckBox chkRemember;
     private Panel pnlConfirm;
     private Label lblConfirm;
     private TextBox txtConfirm;

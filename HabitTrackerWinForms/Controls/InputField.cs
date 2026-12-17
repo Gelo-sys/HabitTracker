@@ -36,6 +36,7 @@ public sealed class InputField : Panel, IThemed
     protected override void OnLayout(LayoutEventArgs levent)
     {
         base.OnLayout(levent);
+        _input.BorderStyle = BorderStyle.None;
         if (_input.Multiline) return;
 
         _input.Dock = DockStyle.None;
@@ -48,6 +49,7 @@ public sealed class InputField : Panel, IThemed
     {
         _p = p;
         BackColor = Parent?.BackColor ?? p.Background;
+        _input.BorderStyle = BorderStyle.None;
         _input.BackColor = p.InputBack;
         _input.ForeColor = p.Text;
         Invalidate();

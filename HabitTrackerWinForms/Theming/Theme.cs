@@ -72,6 +72,10 @@ public static class Theme
                     t.BackColor = p.InputBack;
                     t.ForeColor = p.Text;
                     break;
+                case CheckBox cb:
+                    cb.ForeColor = p.Text;
+                    cb.BackColor = Color.Transparent;
+                    break;
                 case Label l:
                     l.BackColor = Color.Transparent;
                     if (!l.AutoSize) l.TextAlign = ToMiddle(l.TextAlign);

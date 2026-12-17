@@ -39,7 +39,7 @@ partial class MainForm
         pnlStatsHost = new Panel();
         journalPanel = new HabitListPanel();
         pnlCalendarHost = new Panel();
-        calendar = new MonthCalendar();
+        calendar = new CalendarView();
         pnlTabs = new Panel();
         btnTabHabits = new Button();
         btnTabLogs = new Button();
@@ -292,7 +292,6 @@ partial class MainForm
         // calendar
         //
         calendar.Location = new Point(12, 12);
-        calendar.MaxSelectionCount = 1;
         calendar.Name = "calendar";
         calendar.TabIndex = 0;
         //
@@ -436,7 +435,7 @@ partial class MainForm
     private Panel pnlStatsHost;
     private HabitListPanel journalPanel;
     private Panel pnlCalendarHost;
-    private MonthCalendar calendar;
+    private CalendarView calendar;
     private Panel pnlTabs;
     private Button btnTabHabits;
     private Button btnTabLogs;

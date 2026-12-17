@@ -10,12 +10,28 @@ public partial class AuthForm : ThemedForm
     public AuthForm()
     {
         InitializeComponent();
+        LoadRemembered();
         SetMode(false);
+    }
+
+    private void LoadRemembered()
+    {
+        RememberedCredentials? saved = RememberedLogin.Load();
+        txtUsername.Text = saved?.Username ?? "";
+        txtPassword.Text = saved?.Password ?? "";
+        chkRemember.Checked = saved != null;
     }
 
     private void btnTabLogin_Click(object? sender, EventArgs e) => SetMode(false);
 
     private void btnTabRegister_Click(object? sender, EventArgs e) => SetMode(true);
+
+    private void chkShowPassword_CheckedChanged(object? sender, EventArgs e)
+    {
+        bool show = chkShowPassword.Checked;
+        txtPassword.UseSystemPasswordChar = !show;
+        txtConfirm.UseSystemPasswordChar = !show;
+    }
 
     private void btnSubmit_Click(object? sender, EventArgs e)
     {
@@ -27,6 +43,15 @@ public partial class AuthForm : ThemedForm
         {
             lblError.Text = result.Message;
             return;
+        }
+
+        if (chkRemember.Checked)
+        {
+            RememberedLogin.Save(result.Username!, txtPassword.Text);
+        }
+        else
+        {
+            RememberedLogin.Clear();
         }
 
         OpenMain(result.Username!);
@@ -51,8 +76,8 @@ public partial class AuthForm : ThemedForm
         {
             if (main.LoggedOut)
             {
-                txtPassword.Clear();
                 txtConfirm.Clear();
+                LoadRemembered();
                 SetMode(false);
                 Show();
             }
