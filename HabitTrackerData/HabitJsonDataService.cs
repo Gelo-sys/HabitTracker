@@ -1,5 +1,4 @@
-﻿using System.Text.Json;
-using HabitTracker;
+using System.Text.Json;
 
 namespace HabitTracker
 {
@@ -32,25 +31,54 @@ namespace HabitTracker
             File.WriteAllText(jsonFilePath, content);
         }
 
-        public List<Habit> GetAllHabits()
+        private Habit? Find(string username, string name)
         {
-            return habits;
+            return habits.FirstOrDefault(h =>
+                h.Username.Equals(username, StringComparison.OrdinalIgnoreCase) &&
+                h.Name.Equals(name, StringComparison.OrdinalIgnoreCase));
         }
 
-        public void AddHabit(string name)
+        public List<Habit> GetHabitsFor(string username)
         {
-            habits.Add(new Habit { Name = name, Streak = 0 });
+            return habits
+                .Where(h => h.Username.Equals(username, StringComparison.OrdinalIgnoreCase))
+                .ToList();
+        }
+
+        public bool Exists(string username, string name)
+        {
+            return Find(username, name) != null;
+        }
+
+        public void Add(Habit habit)
+        {
+            habits.Add(habit);
             SaveToJson();
         }
 
-        public void UpdateStreak(string name, int newStreak)
+        public void Rename(string username, string oldName, string newName)
         {
-            Habit habit = habits.FirstOrDefault(h => h.Name == name);
-            if (habit != null)
+            Habit? habit = Find(username, oldName);
+            if (habit == null)
             {
-                habit.Streak = newStreak;
-                SaveToJson();
+                return;
             }
+
+            habit.Name = newName;
+            SaveToJson();
+        }
+
+        public bool Remove(string username, string name)
+        {
+            Habit? habit = Find(username, name);
+            if (habit == null)
+            {
+                return false;
+            }
+
+            habits.Remove(habit);
+            SaveToJson();
+            return true;
         }
     }
 }

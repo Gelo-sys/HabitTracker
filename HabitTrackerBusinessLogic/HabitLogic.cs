@@ -1,30 +1,86 @@
-﻿namespace HabitTracker
+namespace HabitTracker
 {
     public class HabitLogic
     {
-        private HabitJsonDataService habitService = new HabitJsonDataService();
+        public const int MaxHabits = 24;
 
-        public List<Habit> GetAllHabits()
+        private readonly HabitJsonDataService habitService = new HabitJsonDataService();
+
+        public HabitLogLogic Logs { get; } = new HabitLogLogic();
+
+        public List<Habit> GetHabitsFor(string username)
         {
-            return habitService.GetAllHabits();
+            return habitService.GetHabitsFor(username);
         }
 
-        public bool AddHabit(string name)
+        public HabitResult AddHabit(string username, string name, string mode, string color)
         {
-            bool exists = habitService.GetAllHabits().Any(h => h.Name.Equals(name, StringComparison.OrdinalIgnoreCase));
+            string trimmed = (name ?? "").Trim();
 
-            if (exists)
+            if (trimmed.Length == 0)
             {
-                return false;
+                return new HabitResult(false, "Enter a habit name.");
             }
 
-            habitService.AddHabit(name);
-            return true;
+            if (habitService.GetHabitsFor(username).Count >= MaxHabits)
+            {
+                return new HabitResult(false, $"You can have up to {MaxHabits} habits.");
+            }
+
+            if (habitService.Exists(username, trimmed))
+            {
+                return new HabitResult(false, "You already have a habit with that name.");
+            }
+
+            habitService.Add(new Habit
+            {
+                Username = username,
+                Name = trimmed,
+                Mode = mode,
+                Color = color,
+                CreatedAt = DateTime.Now
+            });
+
+            return new HabitResult(true, "Habit added.");
         }
 
-        public void UpdateStreak(string name, int newStreak)
+        public HabitResult RenameHabit(string username, string oldName, string newName)
         {
-            habitService.UpdateStreak(name, newStreak);
+            string trimmed = (newName ?? "").Trim();
+
+            if (trimmed.Length == 0)
+            {
+                return new HabitResult(false, "Enter a habit name.");
+            }
+
+            if (trimmed == oldName)
+            {
+                return new HabitResult(true, "Name unchanged.");
+            }
+
+            bool caseOnlyChange = trimmed.Equals(oldName, StringComparison.OrdinalIgnoreCase);
+
+            if (!caseOnlyChange && habitService.Exists(username, trimmed))
+            {
+                return new HabitResult(false, "You already have a habit with that name.");
+            }
+
+            habitService.Rename(username, oldName, trimmed);
+            Logs.RenameHabitLogs(username, oldName, trimmed);
+
+            return new HabitResult(true, "Habit renamed.");
+        }
+
+        public HabitResult DeleteHabit(string username, string name)
+        {
+            if (!habitService.Remove(username, name))
+            {
+                return new HabitResult(false, "That habit could not be found.");
+            }
+
+            Logs.DeleteHabitLogs(username, name);
+
+            return new HabitResult(true, "Habit deleted.");
         }
     }
 }

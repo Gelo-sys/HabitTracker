@@ -7,7 +7,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\HabitTrackerData\HabitTrackerData.csproj" />
+    <ProjectReference Include="..\HabitTrackerDataLogic\HabitTrackerDataLogic.csproj" />
   </ItemGroup>
 
 </Project>
