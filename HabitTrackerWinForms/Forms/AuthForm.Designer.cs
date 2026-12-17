@@ -28,7 +28,6 @@ partial class AuthForm
         lblPassword = new Label();
         txtPassword = new TextBox();
         inputPassword = new InputField(txtPassword);
-        chkShowPassword = new CheckBox();
         chkRemember = new CheckBox();
         pnlConfirm = new Panel();
         lblConfirm = new Label();
@@ -148,22 +147,13 @@ partial class AuthForm
         inputPassword.Name = "inputPassword";
         inputPassword.Size = new Size(360, 46);
         inputPassword.TabIndex = 7;
-        //
-        // chkShowPassword
-        //
-        chkShowPassword.Location = new Point(40, 406);
-        chkShowPassword.Name = "chkShowPassword";
-        chkShowPassword.Size = new Size(160, 24);
-        chkShowPassword.TabIndex = 8;
-        chkShowPassword.Text = "Show password";
-        chkShowPassword.UseVisualStyleBackColor = true;
-        chkShowPassword.CheckedChanged += chkShowPassword_CheckedChanged;
+        inputPassword.RevealToggle = true;
         //
         // chkRemember
         //
-        chkRemember.Location = new Point(210, 406);
+        chkRemember.Location = new Point(40, 406);
         chkRemember.Name = "chkRemember";
-        chkRemember.Size = new Size(190, 24);
+        chkRemember.Size = new Size(360, 24);
         chkRemember.TabIndex = 9;
         chkRemember.Text = "Remember me";
         chkRemember.UseVisualStyleBackColor = true;
@@ -202,6 +192,7 @@ partial class AuthForm
         inputConfirm.Name = "inputConfirm";
         inputConfirm.Size = new Size(360, 46);
         inputConfirm.TabIndex = 0;
+        inputConfirm.RevealToggle = true;
         //
         // lblError
         //
@@ -239,7 +230,6 @@ partial class AuthForm
         Controls.Add(inputUsername);
         Controls.Add(lblPassword);
         Controls.Add(inputPassword);
-        Controls.Add(chkShowPassword);
         Controls.Add(chkRemember);
         Controls.Add(pnlConfirm);
         Controls.Add(lblError);
@@ -267,7 +257,6 @@ partial class AuthForm
     private Label lblPassword;
     private TextBox txtPassword;
     private InputField inputPassword;
-    private CheckBox chkShowPassword;
     private CheckBox chkRemember;
     private Panel pnlConfirm;
     private Label lblConfirm;
