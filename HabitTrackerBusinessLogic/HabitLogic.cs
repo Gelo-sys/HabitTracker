@@ -4,13 +4,13 @@ namespace HabitTracker
     {
         public const int MaxHabits = 24;
 
-        private readonly HabitJsonDataService habitService = new HabitJsonDataService();
+        private readonly HabitRepository habitRepository = new HabitRepository();
 
         public HabitLogLogic Logs { get; } = new HabitLogLogic();
 
         public List<Habit> GetHabitsFor(string username)
         {
-            return habitService.GetHabitsFor(username);
+            return habitRepository.GetHabitsFor(username);
         }
 
         public HabitResult AddHabit(string username, string name, string mode, string color)
@@ -22,17 +22,17 @@ namespace HabitTracker
                 return new HabitResult(false, "Enter a habit name.");
             }
 
-            if (habitService.GetHabitsFor(username).Count >= MaxHabits)
+            if (habitRepository.GetHabitsFor(username).Count >= MaxHabits)
             {
                 return new HabitResult(false, $"You can have up to {MaxHabits} habits.");
             }
 
-            if (habitService.Exists(username, trimmed))
+            if (habitRepository.Exists(username, trimmed))
             {
                 return new HabitResult(false, "You already have a habit with that name.");
             }
 
-            habitService.Add(new Habit
+            habitRepository.Add(new Habit
             {
                 Username = username,
                 Name = trimmed,
@@ -60,25 +60,22 @@ namespace HabitTracker
 
             bool caseOnlyChange = trimmed.Equals(oldName, StringComparison.OrdinalIgnoreCase);
 
-            if (!caseOnlyChange && habitService.Exists(username, trimmed))
+            if (!caseOnlyChange && habitRepository.Exists(username, trimmed))
             {
                 return new HabitResult(false, "You already have a habit with that name.");
             }
 
-            habitService.Rename(username, oldName, trimmed);
-            Logs.RenameHabitLogs(username, oldName, trimmed);
+            habitRepository.Rename(username, oldName, trimmed);
 
             return new HabitResult(true, "Habit renamed.");
         }
 
         public HabitResult DeleteHabit(string username, string name)
         {
-            if (!habitService.Remove(username, name))
+            if (!habitRepository.Remove(username, name))
             {
                 return new HabitResult(false, "That habit could not be found.");
             }
-
-            Logs.DeleteHabitLogs(username, name);
 
             return new HabitResult(true, "Habit deleted.");
         }

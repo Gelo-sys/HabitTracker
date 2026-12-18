@@ -12,7 +12,7 @@ namespace HabitTracker
 
         private static readonly Regex UsernamePattern = new Regex("^[A-Za-z0-9_]{3,20}$");
 
-        private UserJsonDataService userService = new UserJsonDataService();
+        private readonly UserRepository userService = new UserRepository();
 
         public AuthResult Register(string username, string password, string confirmPassword)
         {

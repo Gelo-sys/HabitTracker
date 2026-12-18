@@ -58,24 +58,22 @@ partial class LogHabitForm
         //
         // txtNote
         //
+        txtNote.BorderStyle = BorderStyle.FixedSingle;
         txtNote.Font = new Font("Segoe UI", 10.5F);
         txtNote.Location = new Point(26, 118);
         txtNote.MaxLength = 500;
         txtNote.Multiline = true;
         txtNote.Name = "txtNote";
-        txtNote.ScrollBars = ScrollBars.None;
+        txtNote.ScrollBars = ScrollBars.Vertical;
         txtNote.Size = new Size(408, 120);
         txtNote.TabIndex = 3;
         //
-        // inputNote
+        // btnRemove
         //
         inputNote.Location = new Point(26, 118);
         inputNote.Name = "inputNote";
         inputNote.Size = new Size(408, 120);
         inputNote.TabIndex = 3;
-        //
-        // btnRemove
-        //
         btnRemove.DialogResult = DialogResult.No;
         btnRemove.Location = new Point(26, 268);
         btnRemove.Name = "btnRemove";

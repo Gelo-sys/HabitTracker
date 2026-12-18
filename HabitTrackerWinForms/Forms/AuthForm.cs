@@ -26,6 +26,13 @@ public partial class AuthForm : ThemedForm
 
     private void btnTabRegister_Click(object? sender, EventArgs e) => SetMode(true);
 
+    private void chkShowPassword_CheckedChanged(object? sender, EventArgs e)
+    {
+        bool show = chkShowPassword.Checked;
+        txtPassword.UseSystemPasswordChar = !show;
+        txtConfirm.UseSystemPasswordChar = !show;
+    }
+
     private void btnSubmit_Click(object? sender, EventArgs e)
     {
         var result = _registerMode
@@ -70,8 +77,6 @@ public partial class AuthForm : ThemedForm
             if (main.LoggedOut)
             {
                 txtConfirm.Clear();
-                inputPassword.PasswordVisible = false;
-                inputConfirm.PasswordVisible = false;
                 LoadRemembered();
                 SetMode(false);
                 Show();
